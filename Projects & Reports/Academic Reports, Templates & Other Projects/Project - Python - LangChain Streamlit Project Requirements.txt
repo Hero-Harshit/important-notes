@@ -1,0 +1,12 @@
+streamlit
+chromadb
+langchain_community
+langchain
+langchain-core
+grandalf
+langchain-ollama
+pypdf
+python-dotenv
+langchain-huggingface
+transformers
+huggingface-hub
