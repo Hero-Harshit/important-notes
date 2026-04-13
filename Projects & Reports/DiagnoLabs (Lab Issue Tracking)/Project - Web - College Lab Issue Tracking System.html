@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Lab Issue Tracking System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-flask"></i>
+                <span>Lab Tracker</span>
+            </div>
+            <div class="nav-links">
+                <button id="themeToggle" class="btn btn--outline btn--sm">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button id="logoutBtn" class="btn btn--secondary btn--sm hidden">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Landing Page -->
+        <div id="landingPage" class="page">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h1>College Lab Issue Tracking System</h1>
+                    <p class="hero-subtitle">Streamline laboratory issue management with our comprehensive tracking system</p>
+                    
+                    <div class="action-cards">
+                        <div class="action-card">
+                            <div class="card-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3>Faculty</h3>
+                            <p>Report and track laboratory issues efficiently</p>
+                            <div class="card-actions">
+                                <button class="btn btn--primary" onclick="showLogin('faculty')">
+                                    <i class="fas fa-sign-in-alt"></i> Login
+                                </button>
+                                <button class="btn btn--outline" onclick="showSignup('faculty')">
+                                    <i class="fas fa-user-plus"></i> Sign Up
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="action-card">
+                            <div class="card-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h3>Lab Assistant</h3>
+                            <p>Manage and resolve reported issues</p>
+                            <div class="card-actions">
+                                <button class="btn btn--primary" onclick="showLogin('assistant')">
+                                    <i class="fas fa-sign-in-alt"></i> Login
+                                </button>
+                                <button class="btn btn--outline" onclick="showSignup('assistant')">
+                                    <i class="fas fa-user-plus"></i> Sign Up
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h4>Issue Reporting</h4>
+                            <p>Quick and easy issue submission with severity levels</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Progress Tracking</h4>
+                            <p>Monitor issue status from pending to resolved</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-filter"></i>
+                            <h4>Smart Filtering</h4>
+                            <p>Filter by lab type, severity, and status</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign Up Page -->
+        <div id="signupPage" class="page hidden">
+            <div class="form-container">
+                <div class="form-header">
+                    <div class="form-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h2>Create Account</h2>
+                    <p>Join our lab tracking system</p>
+                </div>
+
+                <form id="signupForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="signupFullName">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input type="text" id="signupFullName" name="fullName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupUsername">
+                            <i class="fas fa-at"></i>
+                            Username
+                        </label>
+                        <input type="text" id="signupUsername" name="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="signupPassword" name="password" required minlength="6">
+                        <small>Minimum 6 characters required</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupRole">
+                            <i class="fas fa-user-tag"></i>
+                            Role
+                        </label>
+                        <select id="signupRole" name="role" required>
+                            <option value="">Select Role</option>
+                            <option value="Faculty">Faculty</option>
+                            <option value="Lab Assistant">Lab Assistant</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+
+                    <div class="form-footer">
+                        <p>Already have an account? <button type="button" class="link-btn" onclick="showLogin()">Sign In</button></p>
+                        <button type="button" class="link-btn" onclick="showLanding()">
+                            <i class="fas fa-arrow-left"></i> Back to Home
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="loginPage" class="page hidden">
+            <div class="form-container">
+                <div class="form-header">
+                    <div class="form-icon">
+                        <i class="fas fa-sign-in-alt"></i>
+                    </div>
+                    <h2>Sign In</h2>
+                    <p>Welcome back to Lab Tracker</p>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginUsername">
+                            <i class="fas fa-user"></i>
+                            Username
+                        </label>
+                        <input type="text" id="loginUsername" name="username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+
+                    <div class="form-footer">
+                        <p>Don't have an account? <button type="button" class="link-btn" onclick="showSignup()">Sign Up</button></p>
+                        <button type="button" class="link-btn" onclick="showLanding()">
+                            <i class="fas fa-arrow-left"></i> Back to Home
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Faculty Dashboard -->
+        <div id="facultyDashboard" class="page hidden">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h2>Faculty Dashboard</h2>
+                    <p>Report and manage laboratory issues</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn btn--outline" onclick="showMyIssues()">
+                        <i class="fas fa-list"></i> My Issues
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Issue Reporting Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-plus-circle"></i> Report New Issue</h3>
+                    </div>
+                    <form id="issueForm" class="issue-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="facultyName">
+                                    <i class="fas fa-user"></i>
+                                    Faculty Name
+                                </label>
+                                <input type="text" id="facultyName" name="facultyName" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="labType">
+                                    <i class="fas fa-flask"></i>
+                                    Lab Type
+                                </label>
+                                <select id="labType" name="labType" required>
+                                    <option value="">Select Lab Type</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="labNumber">
+                                    <i class="fas fa-hashtag"></i>
+                                    Lab Number/Room
+                                </label>
+                                <input type="text" id="labNumber" name="labNumber" required placeholder="e.g., 101, A-205, Lab-3">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="severity">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Severity Level
+                                </label>
+                                <select id="severity" name="severity" required>
+                                    <option value="">Select Severity</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">
+                                <i class="fas fa-align-left"></i>
+                                Issue Description
+                            </label>
+                            <textarea id="description" name="description" required rows="4" 
+                                      placeholder="Please describe the issue in detail..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Issue Report
+                        </button>
+                    </form>
+                </div>
+
+                <!-- My Issues Section -->
+                <div id="myIssuesSection" class="card hidden">
+                    <div class="card-header">
+                        <h3><i class="fas fa-list"></i> My Reported Issues</h3>
+                    </div>
+                    <div id="myIssuesContainer">
+                        <!-- Issues will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lab Assistant Dashboard -->
+        <div id="assistantDashboard" class="page hidden">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h2>Lab Assistant Dashboard</h2>
+                    <p>Manage and resolve laboratory issues</p>
+                </div>
+                <div class="dashboard-stats" id="dashboardStats">
+                    <!-- Stats will be populated here -->
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Filters -->
+                <div class="filters-card">
+                    <div class="filters-header">
+                        <h3><i class="fas fa-filter"></i> Filter Issues</h3>
+                        <button class="btn btn--outline btn--sm" onclick="clearFilters()">
+                            <i class="fas fa-times"></i> Clear All
+                        </button>
+                    </div>
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label for="filterLab">Lab Type</label>
+                            <select id="filterLab">
+                                <option value="">All Labs</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterSeverity">Severity</label>
+                            <select id="filterSeverity">
+                                <option value="">All Severities</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterStatus">Status</label>
+                            <select id="filterStatus">
+                                <option value="">All Statuses</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterLabNumber">Lab Number</label>
+                            <input type="text" id="filterLabNumber" placeholder="Enter lab number">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issues List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-clipboard-list"></i> All Issues</h3>
+                        <div class="sort-controls">
+                            <label for="sortBy">Sort by:</label>
+                            <select id="sortBy">
+                                <option value="severity">Severity</option>
+                                <option value="dateReported">Date Reported</option>
+                                <option value="status">Status</option>
+                                <option value="labType">Lab Type</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="issuesContainer">
+                        <!-- Issues will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
