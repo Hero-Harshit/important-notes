@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+<div class="container my-5">
+    <div id="portfolio-content" class="d-none">
+        <header id="portfolio-header" class="text-center p-4 mb-5 bg-light rounded-3">
+            </header>
+
+        <section id="portfolio-about" class="mb-5">
+            </section>
+
+        <section id="portfolio-skills" class="mb-5">
+            </section>
+        
+        <section id="portfolio-projects" class="mb-5">
+            <h2 class="pb-2 border-bottom">Projects</h2>
+            <div id="projects-container" class="row g-4">
+                </div>
+        </section>
+
+        <section id="portfolio-achievements" class="mb-5">
+            <h2 class="pb-2 border-bottom">Achievements</h2>
+            <div id="achievements-container">
+                </div>
+        </section>
+
+        <div class="text-center">
+             <button id="print-btn" class="btn btn-secondary">🖨️ Print Portfolio</button>
+        </div>
+    </div>
+    
+    <div id="loading" class="text-center mt-5">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p>Loading Portfolio...</p>
+    </div>
+
+    <div id="error-message" class="alert alert-danger text-center d-none"></div>
+
+</div>
+
+<script type="module" src="js/portfolio.js"></script>
+</body>
+</html>
